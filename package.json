@@ -7,7 +7,7 @@
   "main": "src/index.js",
   "engines": { "node": ">=20" },
   "scripts": {
-    "test": "node --test test/",
-    "test:live": "OPENDATA_LIVE=1 node --test test/"
+    "test": "node --test",
+    "test:live": "OPENDATA_LIVE=1 node --test"
   }
 }
