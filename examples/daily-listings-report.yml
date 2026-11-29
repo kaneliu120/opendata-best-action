@@ -1,0 +1,37 @@
+# Daily listings report: new job postings and property listings.
+# Uploads both files as an artifact and shows a short table in the job summary.
+name: Daily listings report
+on:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - id: jobs
+        uses: kaneliu120/opendata-best-action@v1
+        with:
+          dataset: indeed-com/search
+          query_json: '{"keyword": "data engineer", "location": "Austin, TX", "country": "us", "sort": "date", "datePosted": "1"}'
+          max_rows: 20
+          output_format: csv
+          api_key: ${{ secrets.OPENDATA_API_KEY }}
+      - id: homes
+        uses: kaneliu120/opendata-best-action@v1
+        with:
+          dataset: zillow-com/search
+          query_json: '{"location": "Austin, TX", "listingType": "sale", "enrichDetails": false}'
+          max_rows: 20
+          output_format: csv
+          api_key: ${{ secrets.OPENDATA_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: listings-${{ github.run_id }}
+          path: opendata/
+      - name: Summary
+        run: |
+          echo "| Report | Rows |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Jobs (Indeed) | ${{ steps.jobs.outputs.row_count }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Homes for sale (Zillow) | ${{ steps.homes.outputs.row_count }} |" >> "$GITHUB_STEP_SUMMARY"

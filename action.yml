@@ -1,0 +1,64 @@
+name: OpenData Best Structured Web Data
+description: Pull structured public web data (products, prices, listings, jobs, businesses) from 114 sources into JSON or CSV files for your workflow.
+author: OpenData Best
+branding:
+  icon: database
+  color: blue
+inputs:
+  dataset:
+    description: >-
+      Source to query. A site slug such as amazon-com, indeed-com or zillow-com, optionally with the
+      endpoint (indeed-com/search). Use "catalog" to list available sources for free, without an API key.
+    required: true
+  endpoint:
+    description: Endpoint of the source, for example search or products. Ignored when dataset already contains it.
+    required: false
+    default: search
+  query_json:
+    description: >-
+      Endpoint arguments as a JSON object, for example {"keyword":"data engineer","location":"Berlin","country":"de"}.
+      For dataset "catalog" use {"query":"jobs"}.
+    required: false
+    default: "{}"
+  max_rows:
+    description: Maximum rows to deliver (each delivered row is billed to your OpenData Best account).
+    required: false
+    default: "10"
+  output_format:
+    description: File format, one of json, jsonl or csv.
+    required: false
+    default: json
+  output_path:
+    description: File to write, relative to the workspace. Defaults to opendata/<dataset>-<endpoint>.<format>.
+    required: false
+    default: ""
+  api_key:
+    description: OpenData Best API key (odk_...). Store it as a secret. Not needed for dataset "catalog".
+    required: false
+    default: ""
+  wait_seconds:
+    description: How long to keep reading rows of a long-running job before writing what has arrived.
+    required: false
+    default: "300"
+  fail_on_empty:
+    description: Fail the step when no rows are returned.
+    required: false
+    default: "false"
+  base_url:
+    description: API base URL. Change only for testing.
+    required: false
+    default: https://ai.opendata.best
+outputs:
+  row_count:
+    description: Number of rows written.
+  output_path:
+    description: Path of the written file.
+  job_id:
+    description: Job ID of the collection job (empty for catalog).
+  status:
+    description: Final job status reported by the service.
+  done:
+    description: "true when the job finished, false when wait_seconds ran out first."
+runs:
+  using: node24
+  main: src/index.js

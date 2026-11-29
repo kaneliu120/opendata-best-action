@@ -1,0 +1,13 @@
+{
+  "name": "opendata-best-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action: structured public web data from OpenData Best into JSON or CSV files.",
+  "license": "MIT",
+  "main": "src/index.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/",
+    "test:live": "OPENDATA_LIVE=1 node --test test/"
+  }
+}

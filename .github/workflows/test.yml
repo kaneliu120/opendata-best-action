@@ -1,0 +1,29 @@
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+  self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: catalog
+        uses: ./
+        with:
+          dataset: catalog
+          query_json: '{"query": "jobs"}'
+          max_rows: 5
+          output_format: csv
+      - name: Check output
+        run: |
+          test "${{ steps.catalog.outputs.row_count }}" -ge 1
+          head -3 "${{ steps.catalog.outputs.output_path }}"

@@ -1,0 +1,50 @@
+# Weekly B2B supplier tracking.
+# Keeps a list of ThomasNet suppliers for a category and opens an issue when it changes.
+name: Supplier changes
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: suppliers
+        uses: kaneliu120/opendata-best-action@v1
+        with:
+          dataset: thomasnet-com/search
+          query_json: '{"query": "precision castings"}'
+          max_rows: 20
+          output_path: suppliers/latest.json
+          api_key: ${{ secrets.OPENDATA_API_KEY }}
+      - name: Compare with last week
+        id: diff
+        run: |
+          touch suppliers/known.txt
+          jq -r '.[] | .name // .companyName // .title // empty' suppliers/latest.json | sort -u > suppliers/current.txt
+          comm -13 suppliers/known.txt suppliers/current.txt > suppliers/added.txt
+          comm -23 suppliers/known.txt suppliers/current.txt > suppliers/removed.txt
+          echo "added=$(wc -l < suppliers/added.txt)" >> "$GITHUB_OUTPUT"
+          echo "removed=$(wc -l < suppliers/removed.txt)" >> "$GITHUB_OUTPUT"
+      - name: Open an issue on changes
+        if: steps.diff.outputs.added != '0' || steps.diff.outputs.removed != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "### New suppliers"; sed 's/^/- /' suppliers/added.txt
+            echo; echo "### No longer listed"; sed 's/^/- /' suppliers/removed.txt
+          } > body.md
+          gh issue create --title "Supplier list changed ($(date -u +%F))" --body-file body.md
+      - name: Save the new baseline
+        run: |
+          cp suppliers/current.txt suppliers/known.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add suppliers/known.txt
+          git diff --cached --quiet || git commit -m "Supplier baseline $(date -u +%F)"
+          git push

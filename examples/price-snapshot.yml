@@ -1,0 +1,31 @@
+# Daily competitor price snapshot.
+# Commits a CSV of Amazon search results every day, so `git log -p prices/` is a price history.
+name: Price snapshot
+on:
+  schedule:
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: prices
+        uses: kaneliu120/opendata-best-action@v1
+        with:
+          dataset: amazon-com/search
+          query_json: '{"keywords": ["usb c hub"], "market": "US", "scrapeDetails": false, "enrichDetails": false}'
+          max_rows: 20
+          output_format: csv
+          output_path: prices/amazon-usb-c-hub.csv
+          api_key: ${{ secrets.OPENDATA_API_KEY }}
+      - name: Commit snapshot
+        if: steps.prices.outputs.row_count != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices/
+          git diff --cached --quiet || git commit -m "Price snapshot $(date -u +%F): ${{ steps.prices.outputs.row_count }} rows"
+          git push
