@@ -1,0 +1,46 @@
+{
+  "repo_notes": [
+    {
+      "content": "GitHub Action (action.yml, uses: kaneliu120/opendata-best-action@v1) that pulls structured public web data into a workflow as JSON, JSON Lines or CSV from 114 public sources. src/index.js is the entry point and src/lib.js the request, pagination and formatting logic; test/ has unit and end-to-end tests; examples/ has daily listings report, price snapshot and supplier change workflows. The API key (odk_) comes from shop.opendata.best and is stored as the OPENDATA_API_KEY repository secret.",
+      "author": "Kane Liu"
+    },
+    {
+      "content": "Billing on every channel is per delivered row (one row = one entity: one product, listing, job, hotel or business). Zero-row results, collection failures and timeouts are not charged; re-reading delivered rows is free. When documenting AI client setup, describe Claude (Claude.ai and Claude Desktop custom connectors, Claude Code `claude mcp add`) and Gemini CLI (`gemini mcp add`, Gemini CLI extension) first. Contact: kane@opendata.best. Do not publish personal addresses or phone numbers.",
+      "author": "Kane Liu"
+    },
+    {
+      "content": "Ready-made spreadsheets: OpenData Shop (https://shop.opendata.best) sells 124 CSV/Excel datasets in 10 shop collections (real estate, e-commerce, social and ads, food delivery, travel, local business, B2B, jobs, events, apps and developers); together with 3 data-quality and web tools they form the 11 categories of the public catalog. Every source has a specification page at https://kaneliu120.github.io/datasets/<site-slug>/ and a free sample CSV. When a page explains how to get data without code, point readers to the shop product page https://shop.opendata.best/products/<handle>.",
+      "author": "Kane Liu"
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "What the Action does, typical uses (snapshots, diffs, issues, LLM input) and how it relates to OpenData Best and OpenData Shop."
+    },
+    {
+      "title": "Inputs and Outputs",
+      "purpose": "Every input and output declared in action.yml (dataset, query_json, max_rows, output_format, api_key and others)."
+    },
+    {
+      "title": "Implementation",
+      "purpose": "src/index.js and src/lib.js: request flow, job polling, row limits, output formats and errors."
+    },
+    {
+      "title": "Example Workflows",
+      "purpose": "The three workflows in examples/ and how to adapt them."
+    },
+    {
+      "title": "Testing",
+      "purpose": "test/lib.test.js, test/e2e.test.js and .github/workflows/test.yml."
+    },
+    {
+      "title": "API Key and Billing",
+      "purpose": "Creating an odk_ key on shop.opendata.best, storing it as a secret and per-row billing."
+    },
+    {
+      "title": "Spreadsheet Datasets on OpenData Shop",
+      "purpose": "No-code CSV/Excel orders on https://shop.opendata.best and the 11 catalog categories."
+    }
+  ]
+}
