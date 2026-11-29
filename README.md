@@ -1,5 +1,7 @@
 # OpenData Best Structured Web Data (GitHub Action)
 
+[![GitHub Wiki](https://img.shields.io/badge/docs-GitHub%20Wiki-0969da)](https://github.com/kaneliu120/opendata-best-action/wiki) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/kaneliu120/opendata-best-action)
+
 Pull **structured public web data** into your workflow as JSON, JSON Lines or CSV: product prices,
 marketplace listings, hotel rates, job postings, property listings and business directory records
 from 114 public sources. Every row is one entity (one product, one listing, one job, one company),
