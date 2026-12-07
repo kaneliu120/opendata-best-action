@@ -1,0 +1,122 @@
+# Daily snapshot and diff against yesterday.
+#
+# Every day this workflow collects rows from one source, compares them with yesterday's snapshot
+# and writes what changed (new rows, rows that disappeared, rows whose fields changed) to the job
+# summary. When something changed, it commits the new snapshot and a short change report, so the
+# Git history of snapshots/ is a day-by-day record.
+#
+# Setup (Settings -> Secrets and variables -> Actions):
+#   secret   OPENDATA_API_KEY     your OpenData Best key (odk_...)
+#   variable OPENDATA_DATASET     source and endpoint, for example <source-slug>/search
+#                                 (find sources for free with dataset: catalog)
+#   variable OPENDATA_QUERY_JSON  endpoint arguments as JSON, for example {"keyword": "data engineer"}
+#   variable OPENDATA_KEY_FIELDS  optional, comma-separated fields that identify a row (default: url).
+#                                 Rows without these fields are matched on their full content.
+#
+# This example needs v1.1.0 or later of the action.
+name: Daily snapshot diff
+on:
+  schedule:
+    - cron: "20 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-snapshot-diff
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep yesterday's snapshot
+        run: |
+          mkdir -p snapshots
+          if [ -f snapshots/latest.json ]; then cp snapshots/latest.json "$RUNNER_TEMP/previous.json"; else echo "[]" > "$RUNNER_TEMP/previous.json"; fi
+      - id: data
+        uses: kaneliu120/opendata-best-action@v1.1.0
+        with:
+          dataset: ${{ vars.OPENDATA_DATASET }}
+          query_json: ${{ vars.OPENDATA_QUERY_JSON || '{}' }}
+          max_rows: 20
+          output_format: json
+          output_path: snapshots/latest.json
+          api_key: ${{ secrets.OPENDATA_API_KEY }}
+      - name: Compare with yesterday
+        id: diff
+        if: steps.data.outputs.row_count != '0'
+        env:
+          KEY_FIELDS: ${{ vars.OPENDATA_KEY_FIELDS || 'url' }}
+          PREVIOUS: ${{ runner.temp }}/previous.json
+          CURRENT: snapshots/latest.json
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+
+          # Fields that change on every run and say nothing about the entity itself.
+          VOLATILE = {"scrapedAt", "scraped_at", "collectedAt", "collected_at", "fetchedAt", "fetched_at",
+                      "crawledAt", "timestamp", "position", "rank", "jobId", "requestId"}
+          keys = [k.strip() for k in os.environ["KEY_FIELDS"].split(",") if k.strip()]
+
+          def load(path):
+              with open(path, encoding="utf-8") as f:
+                  data = json.load(f)
+              return data if isinstance(data, list) else []
+
+          def stable(row):
+              return {k: v for k, v in row.items() if k not in VOLATILE}
+
+          def ident(row):
+              if keys and all(row.get(k) not in (None, "") for k in keys):
+                  return "|".join(str(row[k]) for k in keys)
+              blob = json.dumps(stable(row), sort_keys=True, ensure_ascii=False)
+              return "sha1:" + hashlib.sha1(blob.encode("utf-8")).hexdigest()
+
+          def label(row, rid):
+              for k in ("title", "name", "companyName", "headline", "url"):
+                  if row.get(k):
+                      return str(row[k])[:120]
+              return rid[:60]
+
+          before = {ident(r): r for r in load(os.environ["PREVIOUS"]) if isinstance(r, dict)}
+          after = {ident(r): r for r in load(os.environ["CURRENT"]) if isinstance(r, dict)}
+          added = [k for k in after if k not in before]
+          removed = [k for k in before if k not in after]
+          changed = []
+          for k in after.keys() & before.keys():
+              a, b = stable(after[k]), stable(before[k])
+              fields = sorted(f for f in a.keys() | b.keys() if a.get(f) != b.get(f))
+              if fields:
+                  changed.append((k, fields))
+
+          lines = [f"### Changes since the last snapshot",
+                   "",
+                   f"| New | Gone | Changed | Rows today |",
+                   f"|---|---|---|---|",
+                   f"| {len(added)} | {len(removed)} | {len(changed)} | {len(after)} |", ""]
+          if added:
+              lines += ["**New**", ""] + [f"- {label(after[k], k)}" for k in added[:50]] + [""]
+          if removed:
+              lines += ["**Gone**", ""] + [f"- {label(before[k], k)}" for k in removed[:50]] + [""]
+          if changed:
+              lines += ["**Changed**", ""] + [f"- {label(after[k], k)}: {', '.join(f[:8])}" for k, f in changed[:50]] + [""]
+          report = "\n".join(lines)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(report + "\n")
+          with open("snapshots/changes.md", "w", encoding="utf-8") as f:
+              f.write(report + "\n")
+          total = len(added) + len(removed) + len(changed)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"total={total}\n")
+          PY
+      - name: Restore yesterday's snapshot when nothing came back
+        if: steps.data.outputs.row_count == '0'
+        run: cp "$RUNNER_TEMP/previous.json" snapshots/latest.json
+      - name: Commit the new snapshot
+        if: steps.diff.outputs.total != '' && steps.diff.outputs.total != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add snapshots/latest.json snapshots/changes.md
+          git diff --cached --quiet || git commit -m "Snapshot $(date -u +%F): ${{ steps.diff.outputs.total }} change(s)"
+          git push

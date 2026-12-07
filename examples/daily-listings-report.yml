@@ -1,5 +1,9 @@
 # Daily listings report: new job postings and property listings.
 # Uploads both files as an artifact and shows a short table in the job summary.
+#
+# Setup: secret OPENDATA_API_KEY; variables JOBS_DATASET / JOBS_QUERY_JSON (a jobs source, for
+# example <source-slug>/search with {"keyword": "data engineer", "location": "Austin, TX"}) and
+# HOMES_DATASET / HOMES_QUERY_JSON (a real estate source). Find sources for free with dataset: catalog.
 name: Daily listings report
 on:
   schedule:
@@ -12,18 +16,20 @@ jobs:
       - id: jobs
         uses: kaneliu120/opendata-best-action@v1
         with:
-          dataset: indeed-com/search
-          query_json: '{"keyword": "data engineer", "location": "Austin, TX", "country": "us", "sort": "date", "datePosted": "1"}'
+          dataset: ${{ vars.JOBS_DATASET }}
+          query_json: ${{ vars.JOBS_QUERY_JSON }}
           max_rows: 20
           output_format: csv
+          output_path: opendata/jobs.csv
           api_key: ${{ secrets.OPENDATA_API_KEY }}
       - id: homes
         uses: kaneliu120/opendata-best-action@v1
         with:
-          dataset: zillow-com/search
-          query_json: '{"location": "Austin, TX", "listingType": "sale", "enrichDetails": false}'
+          dataset: ${{ vars.HOMES_DATASET }}
+          query_json: ${{ vars.HOMES_QUERY_JSON }}
           max_rows: 20
           output_format: csv
+          output_path: opendata/homes.csv
           api_key: ${{ secrets.OPENDATA_API_KEY }}
       - uses: actions/upload-artifact@v4
         with:
@@ -33,5 +39,5 @@ jobs:
         run: |
           echo "| Report | Rows |" >> "$GITHUB_STEP_SUMMARY"
           echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Jobs (Indeed) | ${{ steps.jobs.outputs.row_count }} |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Homes for sale (Zillow) | ${{ steps.homes.outputs.row_count }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Job postings | ${{ steps.jobs.outputs.row_count }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Property listings | ${{ steps.homes.outputs.row_count }} |" >> "$GITHUB_STEP_SUMMARY"

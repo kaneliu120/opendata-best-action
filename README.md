@@ -15,7 +15,7 @@ ready for the next step: commit a snapshot, diff against yesterday, open an issu
 ```yaml
 - uses: kaneliu120/opendata-best-action@v1
   with:
-    dataset: indeed-com/search
+    dataset: <source-slug>/search        # find sources with dataset: catalog (free)
     query_json: '{"keyword": "data engineer", "location": "Berlin", "country": "de"}'
     max_rows: 20
     output_format: csv
@@ -24,8 +24,9 @@ ready for the next step: commit a snapshot, diff against yesterday, open an issu
 
 ## Setup
 
-1. Create an account at [shop.opendata.best](https://shop.opendata.best) and generate an API key
-   (`odk_...`). New accounts include a small free trial credit.
+1. Create an account at [shop.opendata.best](https://shop.opendata.best) and create an API key
+   (`odk_...`) on the [API keys page](https://shop.opendata.best/pages/account/ai). Activating the
+   AI wallet adds a one-time US$1 credit to each account.
 2. Add it as a repository secret named `OPENDATA_API_KEY`
    (**Settings → Secrets and variables → Actions**).
 3. Find a source and its arguments. List sources for free, without a key:
@@ -46,10 +47,10 @@ ready for the next step: commit a snapshot, diff against yesterday, open an issu
 
 | Input | Required | Default | Description |
 |---|---|---|---|
-| `dataset` | yes | | Site slug (`amazon-com`), slug with endpoint (`amazon-com/products`), or `catalog` |
+| `dataset` | yes | | Source slug from the catalog (`<source-slug>`), slug with endpoint (`<source-slug>/search`), or `catalog` |
 | `endpoint` | no | `search` | Endpoint, when not given in `dataset` |
 | `query_json` | no | `{}` | Endpoint arguments as a JSON object |
-| `max_rows` | no | `10` | Maximum rows to deliver; each delivered row is billed |
+| `max_rows` | no | `10` | Maximum rows to deliver; each delivered row is billed. The service currently returns up to 20 rows per call |
 | `output_format` | no | `json` | `json`, `jsonl` or `csv` (nested fields flattened to `a.b` columns) |
 | `output_path` | no | `opendata/<dataset>-<endpoint>.<format>` | File to write, relative to the workspace |
 | `api_key` | for data | | Your key, from a secret. Not needed for `catalog` |
@@ -71,13 +72,21 @@ The step also writes a short table to the job summary. The API key is masked in 
 
 ## Examples
 
-Complete workflows are in [`examples/`](examples):
+Complete workflows are in [`examples/`](examples). Each one reads the source and its arguments from
+repository variables, so you pick the source once in **Settings → Secrets and variables → Actions**.
 
 | Workflow | What it does |
 |---|---|
-| [`price-snapshot.yml`](examples/price-snapshot.yml) | Daily competitor price snapshot from Amazon search results, committed as CSV so Git history becomes a price history |
-| [`supplier-changes.yml`](examples/supplier-changes.yml) | Weekly B2B supplier list from ThomasNet; opens an issue when suppliers appear or disappear |
-| [`daily-listings-report.yml`](examples/daily-listings-report.yml) | Daily job postings (Indeed) and property listings (Zillow) report uploaded as an artifact and posted to the job summary |
+| [`daily-snapshot-diff.yml`](examples/daily-snapshot-diff.yml) | Daily snapshot of one source compared with yesterday: new rows, rows that disappeared and changed fields go to the job summary and are committed as a change report. **Uses `@v1.1.0`** |
+| [`price-snapshot.yml`](examples/price-snapshot.yml) | Daily product price snapshot, committed as CSV so Git history becomes a price history |
+| [`supplier-changes.yml`](examples/supplier-changes.yml) | Weekly B2B supplier list; opens an issue when suppliers appear or disappear |
+| [`daily-listings-report.yml`](examples/daily-listings-report.yml) | Daily job postings and property listings report uploaded as an artifact and posted to the job summary |
+
+### Versions
+
+`@v1` stays on v1.0.0. v1.1.0 changes only documentation and examples, so `@v1` and `@v1.1.0`
+behave the same. To copy the new `daily-snapshot-diff.yml` example as written, reference
+`kaneliu120/opendata-best-action@v1.1.0`.
 
 ### Feed the rows to the next step
 
@@ -85,7 +94,7 @@ Complete workflows are in [`examples/`](examples):
 - id: data
   uses: kaneliu120/opendata-best-action@v1
   with:
-    dataset: booking-com
+    dataset: <source-slug>/search
     query_json: '{"destination": "Singapore", "currency": "USD"}'
     max_rows: 10
     api_key: ${{ secrets.OPENDATA_API_KEY }}
@@ -94,9 +103,11 @@ Complete workflows are in [`examples/`](examples):
 
 ## Pricing
 
-Usage-based: each delivered row is charged to your prepaid OpenData Best account (default
+Usage-based: each delivered row is charged to your prepaid OpenData Best AI wallet (default
 US$0.005 per row; each source shows its own price in the catalog). Zero-row results, input errors,
-source failures and timeouts are never charged. The action itself is free and open source (MIT).
+source errors and timeouts are never charged. If a job stops partway, you pay only for the rows
+already delivered. The AI wallet is separate from the shop balance used for data file orders.
+The action itself is free and open source (MIT).
 
 ## Data policy
 

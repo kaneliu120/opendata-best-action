@@ -1,5 +1,9 @@
 # Weekly B2B supplier tracking.
-# Keeps a list of ThomasNet suppliers for a category and opens an issue when it changes.
+# Keeps a list of suppliers for a product category and opens an issue when it changes.
+#
+# Setup: secret OPENDATA_API_KEY; variables SUPPLIER_DATASET (a B2B supplier directory source,
+# for example <source-slug>/search; find one for free with dataset: catalog and query "suppliers")
+# and SUPPLIER_QUERY_JSON (for example {"query": "precision castings"}).
 name: Supplier changes
 on:
   schedule:
@@ -16,8 +20,8 @@ jobs:
       - id: suppliers
         uses: kaneliu120/opendata-best-action@v1
         with:
-          dataset: thomasnet-com/search
-          query_json: '{"query": "precision castings"}'
+          dataset: ${{ vars.SUPPLIER_DATASET }}
+          query_json: ${{ vars.SUPPLIER_QUERY_JSON }}
           max_rows: 20
           output_path: suppliers/latest.json
           api_key: ${{ secrets.OPENDATA_API_KEY }}

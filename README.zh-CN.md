@@ -7,7 +7,7 @@
 ```yaml
 - uses: kaneliu120/opendata-best-action@v1
   with:
-    dataset: indeed-com/search
+    dataset: <source-slug>/search        # 用 dataset: catalog 免费查数据源
     query_json: '{"keyword": "data engineer", "location": "Berlin", "country": "de"}'
     max_rows: 20
     output_format: csv
@@ -16,7 +16,7 @@
 
 ## 配置
 
-1. 在 [shop.opendata.best](https://shop.opendata.best) 注册并生成 API 密钥（`odk_...`），新账户附带少量免费试用额度。
+1. 在 [shop.opendata.best](https://shop.opendata.best) 注册，在 [API 密钥页](https://shop.opendata.best/pages/account/ai) 创建 API 密钥（`odk_...`）。激活 AI 钱包时，每个账户一次性获得 1 美元额度。
 2. 在仓库 **Settings → Secrets and variables → Actions** 中新建名为 `OPENDATA_API_KEY` 的 secret。
 3. 免费查看可用数据源（无需密钥）：
 
@@ -34,10 +34,10 @@
 
 | 输入 | 必填 | 默认值 | 说明 |
 |---|---|---|---|
-| `dataset` | 是 | | 站点标识（`amazon-com`）、带端点的标识（`amazon-com/products`）或 `catalog` |
+| `dataset` | 是 | | 目录里的数据源标识（`<source-slug>`）、带端点的标识（`<source-slug>/search`）或 `catalog` |
 | `endpoint` | 否 | `search` | 端点名称（`dataset` 中未写时使用） |
 | `query_json` | 否 | `{}` | 端点参数，JSON 对象 |
-| `max_rows` | 否 | `10` | 最多交付的行数，每个交付的行计费 |
+| `max_rows` | 否 | `10` | 最多交付的行数，每个交付的行计费；目前每次调用最多返回 20 行 |
 | `output_format` | 否 | `json` | `json`、`jsonl` 或 `csv`（嵌套字段展开为 `a.b` 列） |
 | `output_path` | 否 | `opendata/<dataset>-<endpoint>.<format>` | 输出文件（相对工作区） |
 | `api_key` | 取数时必填 | | 从 secret 传入；`catalog` 不需要 |
@@ -50,15 +50,20 @@
 
 ## 示例
 
-见 [`examples/`](examples)：
+见 [`examples/`](examples)。每个示例都从仓库变量读取数据源和参数，在 **Settings → Secrets and variables → Actions** 里设一次即可。
 
-- `price-snapshot.yml`：每日竞品价格快照（Amazon 搜索结果），以 CSV 提交，Git 历史即价格历史。
-- `supplier-changes.yml`：每周 B2B 供应商名单（ThomasNet），有新增或消失时自动开 Issue。
-- `daily-listings-report.yml`：每日职位（Indeed）与房源（Zillow）日报，上传为 Artifact 并写入 Job Summary。
+- `daily-snapshot-diff.yml`：每天给一个数据源拍快照并和昨天对比，新增、消失和字段变化的行写进 Job Summary，并提交一份变化报告。**引用 `@v1.1.0`**。
+- `price-snapshot.yml`：每日商品价格快照，以 CSV 提交，Git 历史即价格历史。
+- `supplier-changes.yml`：每周 B2B 供应商名单，有新增或消失时自动开 Issue。
+- `daily-listings-report.yml`：每日职位与房源日报，上传为 Artifact 并写入 Job Summary。
+
+### 版本
+
+`@v1` 仍指向 v1.0.0。v1.1.0 只改了文档和示例，`@v1` 和 `@v1.1.0` 的行为完全一样。想直接照抄新示例 `daily-snapshot-diff.yml`，请引用 `kaneliu120/opendata-best-action@v1.1.0`。
 
 ## 计费
 
-按用量计费：每个交付的行从预付的 OpenData Best 账户扣费（默认每行 0.005 美元，各数据源价格见目录）。零行、参数错误、数据源失败和超时均不收费。Action 本身免费开源（MIT）。
+按用量计费：每个交付的行从预付的 OpenData Best AI 钱包扣费（默认每行 0.005 美元，各数据源价格见目录）。0 行结果、输入错误、数据源出错和超时都不收费。任务中途停止时，只按已交付的行收费。AI 钱包和购买数据文件用的店铺余额是两个余额。Action 本身免费开源（MIT）。
 
 ## 数据政策
 

@@ -1,5 +1,9 @@
-# Daily competitor price snapshot.
-# Commits a CSV of Amazon search results every day, so `git log -p prices/` is a price history.
+# Daily price snapshot.
+# Commits a CSV of product search results every day, so `git log -p prices/` is a price history.
+#
+# Setup: secret OPENDATA_API_KEY; variables PRICE_DATASET (an e-commerce source and endpoint,
+# for example <source-slug>/search; find one for free with dataset: catalog and query "ecommerce")
+# and PRICE_QUERY_JSON (for example {"keywords": ["usb c hub"], "market": "US"}).
 name: Price snapshot
 on:
   schedule:
@@ -15,11 +19,11 @@ jobs:
       - id: prices
         uses: kaneliu120/opendata-best-action@v1
         with:
-          dataset: amazon-com/search
-          query_json: '{"keywords": ["usb c hub"], "market": "US", "scrapeDetails": false, "enrichDetails": false}'
+          dataset: ${{ vars.PRICE_DATASET }}
+          query_json: ${{ vars.PRICE_QUERY_JSON }}
           max_rows: 20
           output_format: csv
-          output_path: prices/amazon-usb-c-hub.csv
+          output_path: prices/products.csv
           api_key: ${{ secrets.OPENDATA_API_KEY }}
       - name: Commit snapshot
         if: steps.prices.outputs.row_count != '0'
