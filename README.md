@@ -25,8 +25,8 @@ ready for the next step: commit a snapshot, diff against yesterday, open an issu
 ## Setup
 
 1. Create an account at [shop.opendata.best](https://shop.opendata.best) and create an API key
-   (`odk_...`) on the [API keys page](https://shop.opendata.best/pages/account/ai). Activating the
-   AI wallet adds a one-time US$1 credit to each account.
+   (`odk_...`) on the [API keys page](https://shop.opendata.best/pages/account/ai). Every account
+   can claim a one-time US$1 free credit on the [Balance page](https://shop.opendata.best/pages/account/balance) (verified email needed).
 2. Add it as a repository secret named `OPENDATA_API_KEY`
    (**Settings → Secrets and variables → Actions**).
 3. Find a source and its arguments. List sources for free, without a key:
@@ -103,10 +103,11 @@ behave the same. To copy the new `daily-snapshot-diff.yml` example as written, r
 
 ## Pricing
 
-Usage-based: each delivered row is charged to your prepaid OpenData Best AI wallet (default
+Usage-based: each delivered row is charged to your prepaid OpenData balance (default
 US$0.005 per row; each source shows its own price in the catalog). Zero-row results, input errors,
 source errors and timeouts are never charged. If a job stops partway, you pay only for the rows
-already delivered. The AI wallet is separate from the shop balance used for data file orders.
+already delivered. The same balance pays for data file orders in the shop; top it up on the
+[Balance page](https://shop.opendata.best/pages/account/balance).
 The action itself is free and open source (MIT).
 
 ## Data policy

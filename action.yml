@@ -21,7 +21,7 @@ inputs:
     required: false
     default: "{}"
   max_rows:
-    description: Maximum rows to deliver. Each delivered row is billed to your OpenData Best AI wallet.
+    description: Maximum rows to deliver. Each delivered row is billed to your OpenData balance.
     required: false
     default: "10"
   output_format:

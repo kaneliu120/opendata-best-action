@@ -16,7 +16,7 @@
 
 ## 配置
 
-1. 在 [shop.opendata.best](https://shop.opendata.best) 注册，在 [API 密钥页](https://shop.opendata.best/pages/account/ai) 创建 API 密钥（`odk_...`）。激活 AI 钱包时，每个账户一次性获得 1 美元额度。
+1. 在 [shop.opendata.best](https://shop.opendata.best) 注册，在 [API 密钥页](https://shop.opendata.best/pages/account/ai) 创建 API 密钥（`odk_...`）。每个账户可以在[余额页](https://shop.opendata.best/pages/account/balance)领取一次 1 美元免费额度（需要验证邮箱）。
 2. 在仓库 **Settings → Secrets and variables → Actions** 中新建名为 `OPENDATA_API_KEY` 的 secret。
 3. 免费查看可用数据源（无需密钥）：
 
@@ -63,7 +63,7 @@
 
 ## 计费
 
-按用量计费：每个交付的行从预付的 OpenData Best AI 钱包扣费（默认每行 0.005 美元，各数据源价格见目录）。0 行结果、输入错误、数据源出错和超时都不收费。任务中途停止时，只按已交付的行收费。AI 钱包和购买数据文件用的店铺余额是两个余额。Action 本身免费开源（MIT）。
+按用量计费：每个交付的行从预付的 OpenData 余额扣费（默认每行 0.005 美元，各数据源价格见目录）。0 行结果、输入错误、数据源出错和超时都不收费。任务中途停止时，只按已交付的行收费。同一份余额也用于在店铺购买数据文件，充值在[余额页](https://shop.opendata.best/pages/account/balance)。Action 本身免费开源（MIT）。
 
 ## 数据政策
 

@@ -19,7 +19,7 @@ Live lists: [Apify Store](https://apify.com/lentic_clockss) · [API.market](http
 
 ### How endpoints are formed
 
-- **MCP endpoints.** One unified server, `https://ai.opendata.best/mcp`, covers all MCP sources and is the only endpoint that accepts an `odk_` API key or OAuth sign-in with wallet billing. Each source also has its own endpoint `https://ai.opendata.best/s/<slug>/mcp`. These are POST endpoints for MCP clients (Claude, Gemini CLI), not web pages, so this directory links the per-source `openapi.json` instead and shows the endpoint as text.
+- **MCP endpoints.** One unified server, `https://ai.opendata.best/mcp`, covers all MCP sources and is the only endpoint that accepts an `odk_` API key or OAuth sign-in, billed to the OpenData balance. Each source also has its own endpoint `https://ai.opendata.best/s/<slug>/mcp`. These are POST endpoints for MCP clients (Claude, Gemini CLI), not web pages, so this directory links the per-source `openapi.json` instead and shows the endpoint as text.
 - **x402.** Calls to `https://x402.opendata.best/s/<slug>/v1/<endpoint>` need no account; each call settles in USDC on Base.
 - **API.market MCP.** Every API.market listing also serves MCP at `https://api.market/api/mcp/opendata-best/<productSlug>`.
 - **APIHub.** Gateway hosts come from the channel configuration and are not always `ah-<slug>`; for example `apps-apple-com` uses `apihub.opendata.best`, `upwork-com` uses `ah-upwork.opendata.best` and `us-permits-licenses` uses `ah-permits.opendata.best`.
