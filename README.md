@@ -6,7 +6,7 @@
 
 Pull **structured public web data** into your workflow as JSON, JSON Lines or CSV: product prices,
 marketplace listings, hotel rates, job postings, property listings and business directory records
-from 181 public sources (321 endpoints in December 2026; the live list is at https://ai.opendata.best/packs).
+from a catalog of public sources (live list: https://ai.opendata.best/packs).
 Every row is one entity (one product, one listing, one job, one company),
 ready for the next step: commit a snapshot, diff against yesterday, open an issue, feed an LLM.
 
