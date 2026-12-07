@@ -1,21 +1,21 @@
 # All OpenData Best Actors and Workers and their channels
 
-Last generated 2026-11-30 from the Apify Store listing for [lentic_clockss](https://apify.com/lentic_clockss) and the channel configuration of each source; every channel link below returned HTTP 200 when it was generated. This file is the same in all six OpenData Best repositories ([opendata-best-mcp](https://github.com/kaneliu120/opendata-best-mcp) · [n8n-nodes-opendata-actors](https://github.com/kaneliu120/n8n-nodes-opendata-actors) · [opendata-postman-collection](https://github.com/kaneliu120/opendata-postman-collection) · [dify-plugin-opendata-best](https://github.com/kaneliu120/dify-plugin-opendata-best) · [opendata-best-action](https://github.com/kaneliu120/opendata-best-action) · [pi-opendata-mcp](https://github.com/kaneliu120/pi-opendata-mcp)).
+Last generated 2026-11-30 from the Apify Store listing for [lentic_clockss](https://apify.com/lentic_clockss) and the channel configuration of each source; every channel link below returned HTTP 200 when it was generated. The tables are a snapshot of that date; channel totals change often, so this file points to each channel's live list instead of giving totals. This file is the same in all six OpenData Best repositories ([opendata-best-mcp](https://github.com/kaneliu120/opendata-best-mcp) · [n8n-nodes-opendata-actors](https://github.com/kaneliu120/n8n-nodes-opendata-actors) · [opendata-postman-collection](https://github.com/kaneliu120/opendata-postman-collection) · [dify-plugin-opendata-best](https://github.com/kaneliu120/dify-plugin-opendata-best) · [opendata-best-action](https://github.com/kaneliu120/opendata-best-action) · [pi-opendata-mcp](https://github.com/kaneliu120/pi-opendata-mcp)).
 
-**127** public Actors and Workers on Apify Store (124 with an OpenData Shop dataset plus `email-risk-validator`, `phone-number-intelligence` and `stealth-web`) · **112** RapidAPI APIs · **40** API.market APIs · **180+** MCP sources (live list: https://ai.opendata.best/packs) · **99** x402 sources · **92** APIHub gateways · **5** npm packages
+Live lists: [Apify Store](https://apify.com/lentic_clockss) · [API.market](https://api.market/store/opendata-best) · [AI MCP sources](https://ai.opendata.best/packs) · [x402 discovery](https://x402.opendata.best/.well-known/x402)
 
 ## Channels
 
 | # | Channel | Coverage | Main page | Link for one Actor / Worker |
 |---|---|---|---|---|
-| 1 | OpenData Shop (CSV / Excel) | 124 datasets from 124 sources | [shop.opendata.best](https://shop.opendata.best) | `https://shop.opendata.best/products/<handle>` + free sample `/samples/<handle>.csv` |
-| 2 | Apify Store | 127 public Actors and Workers | [apify.com/lentic_clockss](https://apify.com/lentic_clockss) | `https://apify.com/lentic_clockss/<actorName>` |
-| 3 | RapidAPI | 112 APIs in 10 teams | see [RapidAPI teams](#rapidapi-teams) | `https://rapidapi.com/<team>/api/<api>` |
-| 4 | API.market | 40 APIs, each with an MCP address | [api.market/store/opendata-best](https://api.market/store/opendata-best) | `https://api.market/store/opendata-best/<productSlug>`; MCP `https://api.market/api/mcp/opendata-best/<productSlug>` |
-| 5 | AI MCP (ai.opendata.best) | 180+ sources (live list: https://ai.opendata.best/packs) | [ai.opendata.best](https://ai.opendata.best/) · unified endpoint `https://ai.opendata.best/mcp` | OpenAPI `https://ai.opendata.best/s/<slug>/openapi.json`; MCP endpoint `https://ai.opendata.best/s/<slug>/mcp` |
-| 6 | x402 pay-per-call (USDC on Base) | 99 sources | [x402 discovery](https://x402.opendata.best/.well-known/x402) | OpenAPI `https://x402.opendata.best/s/<slug>/openapi.json`; call `https://x402.opendata.best/s/<slug>/v1/<endpoint>` |
-| 7 | APIHub gateway | 92 sources | listed per source below | `<hubUrl>/openapi.json` (host taken from the channel config, for example `https://ah-agoda-com.opendata.best/s/agoda-com/openapi.json`) |
-| 8 | npm packages, GitHub Pages wiki and specs | 5 npm packages, 127 Actor wiki pages, 127 specification pages | [kaneliu120.github.io/wiki](https://kaneliu120.github.io/wiki/) · [Actor directory](https://kaneliu120.github.io/wiki/apify-actors/) | `https://kaneliu120.github.io/wiki/actors/<slug>/` and `https://kaneliu120.github.io/datasets/<slug>/` |
+| 1 | OpenData Shop (CSV / Excel) | CSV and Excel datasets, one per source | [shop.opendata.best](https://shop.opendata.best) | `https://shop.opendata.best/products/<handle>` + free sample `/samples/<handle>.csv` |
+| 2 | Apify Store | public Actors and Workers | [apify.com/lentic_clockss](https://apify.com/lentic_clockss) | `https://apify.com/lentic_clockss/<actorName>` |
+| 3 | RapidAPI | APIs grouped in teams | see [RapidAPI teams](#rapidapi-teams) | `https://rapidapi.com/<team>/api/<api>` |
+| 4 | API.market | APIs, each with an MCP address | [api.market/store/opendata-best](https://api.market/store/opendata-best) | `https://api.market/store/opendata-best/<productSlug>`; MCP `https://api.market/api/mcp/opendata-best/<productSlug>` |
+| 5 | AI MCP (ai.opendata.best) | live list: https://ai.opendata.best/packs | [ai.opendata.best](https://ai.opendata.best/) · unified endpoint `https://ai.opendata.best/mcp` | OpenAPI `https://ai.opendata.best/s/<slug>/openapi.json`; MCP endpoint `https://ai.opendata.best/s/<slug>/mcp` |
+| 6 | x402 pay-per-call (USDC on Base) | live list in the x402 discovery document | [x402 discovery](https://x402.opendata.best/.well-known/x402) | OpenAPI `https://x402.opendata.best/s/<slug>/openapi.json`; call `https://x402.opendata.best/s/<slug>/v1/<endpoint>` |
+| 7 | APIHub gateway | per-source gateways, listed below | listed per source below | `<hubUrl>/openapi.json` (host taken from the channel config, for example `https://ah-agoda-com.opendata.best/s/agoda-com/openapi.json`) |
+| 8 | npm packages, GitHub Pages wiki and specs | npm packages, an Actor wiki page and a specification page per Actor | [kaneliu120.github.io/wiki](https://kaneliu120.github.io/wiki/) · [Actor directory](https://kaneliu120.github.io/wiki/apify-actors/) | `https://kaneliu120.github.io/wiki/actors/<slug>/` and `https://kaneliu120.github.io/datasets/<slug>/` |
 
 ### How endpoints are formed
 
@@ -27,18 +27,18 @@ Last generated 2026-11-30 from the Apify Store listing for [lentic_clockss](http
 
 ### RapidAPI teams
 
-| RapidAPI team | APIs |
-|---|---:|
-| kaneliu10 | 20 |
-| Global Real Estate Data | 15 |
-| OpenData Best-Default | 14 |
-| Regional Property Data | 14 |
-| Travel and Events Data | 14 |
-| Food Delivery Data | 11 |
-| Jobs and Talent Data | 8 |
-| Local and Home Services Data | 8 |
-| Media and Community Data | 5 |
-| Developer AI and Web Data | 3 |
+| RapidAPI team |
+|---|
+| kaneliu10 |
+| Global Real Estate Data |
+| OpenData Best-Default |
+| Regional Property Data |
+| Travel and Events Data |
+| Food Delivery Data |
+| Jobs and Talent Data |
+| Local and Home Services Data |
+| Media and Community Data |
+| Developer AI and Web Data |
 
 ### npm packages
 
@@ -49,10 +49,12 @@ Last generated 2026-11-30 from the Apify Store listing for [lentic_clockss](http
 | `n8n-nodes-thomasnet-suppliers` | [npmjs.com/package/n8n-nodes-thomasnet-suppliers](https://www.npmjs.com/package/n8n-nodes-thomasnet-suppliers) |
 | `n8n-nodes-google-maps-leads-opendata` | [npmjs.com/package/n8n-nodes-google-maps-leads-opendata](https://www.npmjs.com/package/n8n-nodes-google-maps-leads-opendata) |
 | `pi-opendata-mcp` | [npmjs.com/package/pi-opendata-mcp](https://www.npmjs.com/package/pi-opendata-mcp) |
+| `n8n-nodes-opendata-best` | [npmjs.com/package/n8n-nodes-opendata-best](https://www.npmjs.com/package/n8n-nodes-opendata-best) |
+| `@opendata.best/sdk` | [npmjs.com/package/@opendata.best/sdk](https://www.npmjs.com/package/@opendata.best/sdk) |
 
 Wiki directories on GitHub Pages: [all Apify Actors](https://kaneliu120.github.io/wiki/apify-actors/) · [RapidAPI APIs](https://kaneliu120.github.io/wiki/rapidapi-apis/) · [API.market APIs](https://kaneliu120.github.io/wiki/apimarket-apis/) · [APIHub APIs](https://kaneliu120.github.io/wiki/apihub-apis/). GitHub Wiki: [All Apify Actors and Workers](https://github.com/kaneliu120/opendata-best-mcp/wiki/All-Apify-Actors-and-Workers) · [API publishing channels](https://github.com/kaneliu120/opendata-best-mcp/wiki/API-Publishing-Channels).
 
-## All 127 Actors and Workers by category
+## Actors and Workers by category (snapshot of 2026-11-30)
 
 A dash means the source is not published on that channel. "MCP" and "x402" link the source's OpenAPI document; the MCP endpoint is `https://ai.opendata.best/s/<slug>/mcp` and the x402 call is `https://x402.opendata.best/s/<slug>/v1/<endpoint>`.
 
