@@ -13,14 +13,14 @@
       "author": "Kane Liu"
     },
     {
-      "content": "docs/ACTORS_AND_CHANNELS.md is the authoritative directory of all 127 public OpenData Best Apify Actors and Workers (124 with an OpenData Shop dataset plus email-risk-validator, phone-number-intelligence and stealth-web) and of every channel each one is published on: OpenData Shop, Apify Store (https://apify.com/lentic_clockss), RapidAPI (112 APIs in 10 teams), API.market (40 APIs, each with an MCP address https://api.market/api/mcp/opendata-best/<productSlug>), AI MCP (180+ sources: per-source OpenAPI https://ai.opendata.best/s/<slug>/openapi.json and endpoint https://ai.opendata.best/s/<slug>/mcp; unified endpoint https://ai.opendata.best/mcp), x402 (99 sources: https://x402.opendata.best/s/<slug>/openapi.json and /s/<slug>/v1/<endpoint>), APIHub (92 gateway OpenAPI documents whose hosts come from the file, never built by hand), 5 npm packages and the GitHub Pages wiki (https://kaneliu120.github.io/wiki/actors/<slug>/, spec pages https://kaneliu120.github.io/datasets/<slug>/). The wiki must document every Actor/Worker and every channel link listed in that file, grouped by category, using the exact URLs from the file. When describing AI clients, document only Claude and Gemini.",
+      "content": "docs/ACTORS_AND_CHANNELS.md is the authoritative directory of all 127 public OpenData Shop Apify Actors and Workers (124 with an OpenData Shop dataset plus email-risk-validator, phone-number-intelligence and stealth-web) and of every channel each one is published on: OpenData Shop, Apify Store (https://apify.com/lentic_clockss), RapidAPI (112 APIs in 10 teams), API.market (40 APIs, each with an MCP address https://api.market/api/mcp/opendata-best/<productSlug>), AI MCP (180+ sources: per-source OpenAPI https://ai.opendata.best/s/<slug>/openapi.json and endpoint https://ai.opendata.best/s/<slug>/mcp; unified endpoint https://ai.opendata.best/mcp), x402 (99 sources: https://x402.opendata.best/s/<slug>/openapi.json and /s/<slug>/v1/<endpoint>), APIHub (92 gateway OpenAPI documents whose hosts come from the file, never built by hand), 5 npm packages and the GitHub Pages wiki (https://kaneliu120.github.io/wiki/actors/<slug>/, spec pages https://kaneliu120.github.io/datasets/<slug>/). The wiki must document every Actor/Worker and every channel link listed in that file, grouped by category, using the exact URLs from the file. When describing AI clients, document only Claude and Gemini.",
       "author": "Kane Liu"
     }
   ],
   "pages": [
     {
       "title": "Overview",
-      "purpose": "What the Action does, typical uses (snapshots, diffs, issues, LLM input) and how it relates to OpenData Best and OpenData Shop."
+      "purpose": "What the Action does, typical uses (snapshots, diffs, issues, LLM input) and how it relates to OpenData Shop."
     },
     {
       "title": "Inputs and Outputs",

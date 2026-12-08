@@ -1,4 +1,4 @@
-# OpenData Best Structured Web Data (GitHub Action)
+# OpenData Shop Structured Web Data (GitHub Action)
 
 [![GitHub Wiki](https://img.shields.io/badge/docs-GitHub%20Wiki-0969da)](https://github.com/kaneliu120/opendata-best-action/wiki) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/kaneliu120/opendata-best-action)
 
@@ -112,7 +112,7 @@ The action itself is free and open source (MIT).
 
 ## Data policy
 
-OpenData Best provides access to publicly available data from websites, collected in compliance
+OpenData Shop provides access to publicly available data from websites, collected in compliance
 with applicable laws, robots.txt directives and website terms of service. It does not bypass
 access controls, CAPTCHAs or authentication systems. See
 [Data Collection Compliance](https://kaneliu120.github.io/opendata-best-docs/compliance/).

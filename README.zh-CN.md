@@ -1,4 +1,4 @@
-# OpenData Best 结构化网页数据（GitHub Action）
+# OpenData Shop 结构化网页数据（GitHub Action）
 
 在 GitHub Actions 工作流里直接获取**结构化的公开网页数据**，写成 JSON、JSON Lines 或 CSV 文件：商品价格、电商列表、酒店价格、招聘职位、房源和企业名录，覆盖上百个公开数据源（实时清单见 https://ai.opendata.best/packs）。每行就是一个实体（一个商品、一条房源、一个职位、一家公司），可以直接交给后续步骤：提交快照、与昨天对比、自动开 Issue、喂给 LLM。
 
@@ -67,4 +67,4 @@
 
 ## 数据政策
 
-OpenData Best 只提供网站上公开可访问的数据，在适用法律、robots.txt 指令和网站服务条款允许的范围内获取，不绕过访问控制、验证码或认证系统。详见 [Data Collection Compliance](https://kaneliu120.github.io/opendata-best-docs/compliance/)。
+OpenData Shop 只提供网站上公开可访问的数据，在适用法律、robots.txt 指令和网站服务条款允许的范围内获取，不绕过访问控制、验证码或认证系统。详见 [Data Collection Compliance](https://kaneliu120.github.io/opendata-best-docs/compliance/)。
