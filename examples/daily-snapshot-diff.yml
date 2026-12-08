@@ -6,7 +6,7 @@
 # Git history of snapshots/ is a day-by-day record.
 #
 # Setup (Settings -> Secrets and variables -> Actions):
-#   secret   OPENDATA_API_KEY     your OpenData Best key (odk_...)
+#   secret   OPENDATA_API_KEY     your OpenData Shop key (odk_...)
 #   variable OPENDATA_DATASET     source and endpoint, for example <source-slug>/search
 #                                 (find sources for free with dataset: catalog)
 #   variable OPENDATA_QUERY_JSON  endpoint arguments as JSON, for example {"keyword": "data engineer"}

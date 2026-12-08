@@ -84,9 +84,10 @@ repository variables, so you pick the source once in **Settings → Secrets and 
 
 ### Versions
 
-`@v1` stays on v1.0.0. v1.1.0 changes only documentation and examples, so `@v1` and `@v1.1.0`
-behave the same. To copy the new `daily-snapshot-diff.yml` example as written, reference
-`kaneliu120/opendata-best-action@v1.1.0`.
+`@v1` stays on v1.0.0. v1.1.x changes only documentation, examples and the product name in
+log, error and Job Summary text, so `@v1` and `@v1.1.2` collect the same data. To copy the new
+`daily-snapshot-diff.yml` example as written, reference `kaneliu120/opendata-best-action@v1.1.0`
+or later.
 
 ### Feed the rows to the next step
 

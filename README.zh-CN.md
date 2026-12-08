@@ -59,7 +59,7 @@
 
 ### 版本
 
-`@v1` 仍指向 v1.0.0。v1.1.0 只改了文档和示例，`@v1` 和 `@v1.1.0` 的行为完全一样。想直接照抄新示例 `daily-snapshot-diff.yml`，请引用 `kaneliu120/opendata-best-action@v1.1.0`。
+`@v1` 仍指向 v1.0.0。v1.1.x 只改了文档、示例，以及日志、报错和 Job Summary 里的产品名，`@v1` 和 `@v1.1.2` 采集的数据完全一样。想直接照抄新示例 `daily-snapshot-diff.yml`，请引用 `kaneliu120/opendata-best-action@v1.1.0` 或更新的版本。
 
 ## 计费
 

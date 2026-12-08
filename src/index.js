@@ -35,13 +35,13 @@ async function run() {
   const failOnEmpty = lib.parseBool(input('fail_on_empty'));
   if (!ds.catalog && !apiKey) {
     throw new lib.OpenDataError(
-      'api_key is required to collect rows. Add your OpenData Best key as a repository secret and pass api_key: ${{ secrets.OPENDATA_API_KEY }}.',
+      'api_key is required to collect rows. Add your OpenData Shop key as a repository secret and pass api_key: ${{ secrets.OPENDATA_API_KEY }}.',
       'authentication_required',
     );
   }
   const client = lib.createClient({ baseUrl: input('base_url'), apiKey: ds.catalog ? '' : apiKey });
   const label = ds.catalog ? 'catalog' : `${ds.site}/${ds.endpoint}`;
-  console.log(`OpenData Best: ${label}, up to ${maxRows} row(s)`);
+  console.log(`OpenData Shop: ${label}, up to ${maxRows} row(s)`);
 
   const res = await lib.collect({ client, ds, query, maxRows, waitSeconds, log: (m) => console.log(m) });
 
@@ -58,7 +58,7 @@ async function run() {
   setOutput('status', res.status);
   setOutput('done', res.done);
   summary([
-    `### OpenData Best: ${label}`,
+    `### OpenData Shop: ${label}`,
     '',
     `| Rows | File | Job | Status | Done |`,
     `|---|---|---|---|---|`,

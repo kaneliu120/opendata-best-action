@@ -123,7 +123,7 @@ function createClient({ baseUrl, apiKey, fetchImpl = globalThis.fetch, timeoutMs
     } catch (err) {
       const timedOut = err && (err.name === 'TimeoutError' || err.name === 'AbortError');
       throw new OpenDataError(
-        timedOut ? 'The request timed out. Nothing was charged.' : `Could not reach the OpenData Best API (${err && err.name}).`,
+        timedOut ? 'The request timed out. Nothing was charged.' : `Could not reach the OpenData Shop API (${err && err.name}).`,
         timedOut ? 'timeout' : 'network_error',
         { retryable: true },
       );

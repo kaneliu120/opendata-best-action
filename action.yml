@@ -1,6 +1,6 @@
 name: OpenData Best Structured Web Data
 description: Pull structured public web data (prices, listings, jobs, companies) into JSON, JSONL or CSV files. Billed per delivered row.
-author: OpenData Best
+author: OpenData Shop
 branding:
   icon: database
   color: blue
@@ -33,7 +33,7 @@ inputs:
     required: false
     default: ""
   api_key:
-    description: OpenData Best API key (odk_...). Store it as a secret. Not needed for dataset "catalog".
+    description: OpenData Shop API key (odk_...). Store it as a secret. Not needed for dataset "catalog".
     required: false
     default: ""
   wait_seconds:
